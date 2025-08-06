@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Details</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="product-details-body">
+    <div class="container">
+        <h1>Product Details</h1>
+        <div id="product-detail" class="product-card"></div>
+    </div>
+
+    <script>
+        const products = JSON.parse(localStorage.getItem('products')) || [];
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = parseInt(params.get('id'));
+
+        const product = products.find(p => p.id === productId);
+
+        const productDetail = document.getElementById("product-detail");
+
+        if (product) {
+            productDetail.innerHTML = `
+                <img src="${product.image}" alt="${product.title}" style="max-width: 300px;" />
+                <h2>${product.title}</h2>
+                <p><strong>Price:</strong> $${product.price}</p>
+                <p>${product.description || 'Electronics encompass a wide range of devices that utilize electrical and electronic components to perform various functions. These products can range from small, everyday items like smartphones and headphones to large appliances like refrigerators and televisions, and even industrial equipment. They are essential for communication, entertainment, work, and daily life. '}</p>
+                <button onclick="history.back()" class="btn">Go Back</button>
+            `;
+        } else {
+            productDetail.innerHTML = "<p>Product not found.</p>";
+        }
+    </script>
+</body>
+</html>
